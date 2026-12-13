@@ -39,10 +39,29 @@ quote_totals([{"unit_price": 1180, "qty": 10}], discount={"pct": 10}, intra_stat
 
 Rates in the examples are made up.
 
+## Excel export
+
+Install the optional dependency with `pip install interior-boq[excel]`, then write the
+returned workbook bytes to a file. Use the sample lines above to try either option.
+
+```python
+from pathlib import Path
+from interior_boq.excel import to_xlsx
+
+Path("estimate.xlsx").write_bytes(to_xlsx(lines, choices={"Top": "2b"}))
+```
+
+The Lines sheet groups every line by room and marks unselected options, client purchases
+and pending lines separately from supplier subtotals. The Summary sheet uses `totals()`.
+The supplier total rounds once, while room and category subtotals round as each line is added.
+Their displayed sums can differ. Monetary values are in INR. Regenerate the workbook after
+changing the input lines or choices. Unit rates can display more than two decimal places.
+Text exceeding Excel's 32,767-character cell limit raises a `ValueError` identifying the cell.
+
 ## Roadmap
 
 - Area-based quick estimates (carpet area → BOQ starter)
-- Export to Excel and PDF
+- Export to PDF
 - Change orders (variations after sign-off)
 
 Pull requests are welcome: see issues labelled `good first issue`.
